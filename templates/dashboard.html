@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Disaster Recovery Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>🧠 Intelligent Disaster Recovery System</h1>
+
+<div class="container">
+
+    <div class="card">
+        <h2>CPU Usage</h2>
+        <p id="cpu">--</p>
+    </div>
+
+    <div class="card">
+        <h2>RAM Usage</h2>
+        <p id="ram">--</p>
+    </div>
+
+    <div class="card">
+        <h2>Disk Usage</h2>
+        <p id="disk">--</p>
+    </div>
+
+   <div class="card" id="statusCard">
+    <h2>Status</h2>
+    <p id="status">Checking...</p>
+</div>
+    <div class="card">
+    <h2>Location</h2>
+    <p id="location">Detecting...</p>
+</div>
+<div class="card">
+    <h2>Reason</h2>
+    <p id="reason">--</p>
+</div>
+<div class="card">
+    <h2>Confidence</h2>
+    <p id="confidence">--</p>
+</div>
+<div class="card">
+    <h2>Auto Recovery</h2>
+    <p id="autoRecovery">Waiting...</p>
+</div>
+<div>
+<h2>Failure Risk Trend</h2>
+<canvas id="riskChart"></canvas>
+</div>
+<div class="card">
+    <h2>Last Update</h2>
+    <p id="time">--</p>
+</div>
+<div> 
+<h3>Recovered Rows: <span id="recoveryCount">0</span></h3>
+<h3>Currently Missing Rows: <span id="missingCount">0</span></h3>
+</div>
+
+
+
+<div>
+<h3>Recovery Action:</h3>
+<p id="recovery">Waiting...</p>
+</div>
+</div>
+
+
+<div class="actions">
+    <button onclick="runRecovery()">Run Recovery</button>
+    <button onclick="loadLogs()">View Logs</button>
+</div>
+
+
+<!-- CHARTS -->
+<div class="charts">
+
+    <canvas id="cpuChart"></canvas>
+    <canvas id="ramChart"></canvas>
+    <canvas id="diskChart"></canvas>
+
+</div>
+
+
+<!-- LOGS -->
+<div class="logs">
+    <h2>Logs</h2>
+    <ul id="logList"></ul>
+</div>
+
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
